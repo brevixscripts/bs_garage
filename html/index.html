@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BS Garage</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app" class="hidden">
+    <div class="garage" id="garage">
+        <div class="ambient ambient-1"></div>
+        <div class="ambient ambient-2"></div>
+
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-logo"><img src="img/logo.png" alt="BS"></div>
+                <div class="brand-text">
+                    <h1>BS <span>GARAGE</span></h1>
+                    <small>Premium Parking System</small>
+                </div>
+            </div>
+
+            <div class="topbar-center">
+                <div class="loc-pill">
+                    <div class="loc-pill-icon" id="locIcon"><i class="fa-solid fa-warehouse"></i></div>
+                    <div class="loc-pill-info">
+                        <span class="eyebrow" id="locMode">Garage</span>
+                        <strong id="locName">-</strong>
+                    </div>
+                </div>
+
+                <div class="quick-stats">
+                    <div class="qstat"><span id="statTotal">0</span><small>Total</small></div>
+                    <div class="qstat accent"><span id="statHere">0</span><small id="statHereLabel">Here</small></div>
+                    <div class="qstat"><span id="statOut">0</span><small>Out</small></div>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="wallet">
+                    <div class="wallet-icon"><i class="fa-solid fa-wallet"></i></div>
+                    <div>
+                        <small>Balance</small>
+                        <strong id="money">$0</strong>
+                    </div>
+                </div>
+                <button class="close-btn" id="closeBtn" title="Close (ESC)">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="workspace">
+            <main class="catalog">
+                <div class="catalog-head">
+                    <div class="filter-bar" id="filterNav"></div>
+
+                    <div class="toolbar">
+                        <div class="search">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input id="search" type="text" placeholder="Search by name, brand or plate..." autocomplete="off" spellcheck="false">
+                            <button class="search-clear hidden" id="searchClear" title="Clear"><i class="fa-solid fa-xmark"></i></button>
+                        </div>
+
+                        <div class="dropdown" id="sortDropdown">
+                            <button type="button" class="dropdown-trigger" id="sortTrigger" aria-expanded="false">
+                                <span class="dd-icon"><i class="fa-solid fa-arrow-down-wide-short"></i></span>
+                                <span class="dd-label" id="sortLabel">Sort by Name</span>
+                                <i class="fa-solid fa-chevron-down dd-caret"></i>
+                            </button>
+                            <div class="dropdown-menu" id="sortMenu">
+                                <button type="button" class="dd-item active" data-value="name">
+                                    <i class="fa-solid fa-font"></i>
+                                    <span>Sort by Name</span>
+                                    <i class="fa-solid fa-check dd-check"></i>
+                                </button>
+                                <button type="button" class="dd-item" data-value="plate">
+                                    <i class="fa-solid fa-id-card"></i>
+                                    <span>Sort by Plate</span>
+                                    <i class="fa-solid fa-check dd-check"></i>
+                                </button>
+                                <button type="button" class="dd-item" data-value="engine">
+                                    <i class="fa-solid fa-heart-pulse"></i>
+                                    <span>Sort by Condition</span>
+                                    <i class="fa-solid fa-check dd-check"></i>
+                                </button>
+                                <button type="button" class="dd-item" data-value="fuel">
+                                    <i class="fa-solid fa-gas-pump"></i>
+                                    <span>Sort by Fuel</span>
+                                    <i class="fa-solid fa-check dd-check"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-wrap">
+                    <div class="grid" id="grid"></div>
+                    <div class="empty hidden" id="empty">
+                        <div class="empty-icon"><i class="fa-solid fa-car-side"></i></div>
+                        <h3>No vehicles found</h3>
+                        <p>There are no vehicles matching this filter.</p>
+                    </div>
+                </div>
+
+                <footer class="catalog-foot">
+                    <span id="subtitle">Select a vehicle to view details</span>
+                    <span class="hint"><kbd>ESC</kbd> Close</span>
+                </footer>
+            </main>
+
+            <section class="details" id="details">
+                <div class="details-empty" id="detailsEmpty">
+                    <div class="empty-logo"><img src="img/logo.png" alt="BS"></div>
+                    <h3>No vehicle selected</h3>
+                    <p>Click any vehicle from the list to inspect its condition, tuning, and storage.</p>
+                </div>
+                <div class="details-body hidden" id="detailsBody"></div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<div class="modal-layer hidden" id="modalLayer">
+    <div class="modal" id="modal">
+        <div class="modal-icon" id="modalIcon"><i class="fa-solid fa-circle-question"></i></div>
+        <h3 id="modalTitle">Confirm</h3>
+        <p id="modalText"></p>
+        <input id="modalInput" class="hidden" type="text" maxlength="32" spellcheck="false" autocomplete="off">
+        <div class="modal-actions">
+            <button class="btn btn-ghost" id="modalCancel">Cancel</button>
+            <button class="btn btn-primary" id="modalConfirm">Confirm</button>
+        </div>
+    </div>
+</div>
+
+<div class="prompt hidden" id="prompt">
+    <div class="prompt-key" id="promptKey">E</div>
+    <div class="prompt-text">
+        <small>BS GARAGE</small>
+        <span id="promptText">Open Garage</span>
+    </div>
+</div>
+
+<div class="notify-stack" id="notify"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
